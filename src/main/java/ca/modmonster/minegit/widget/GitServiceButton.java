@@ -2,8 +2,8 @@ package ca.modmonster.minegit.widget;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -18,9 +18,9 @@ public class GitServiceButton extends Button {
     }
 
     @Override
-    protected void extractContents(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractContents(@NonNull GuiGraphicsExtractor graphics) {
         this.extractDefaultSprite(graphics);
         graphics.centeredText(Minecraft.getInstance().font, message, getX() + 30, getY() + 46, ARGB.white(1f));
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, getX() + 14, getY() + 6, 32, 32);
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, getX() + 14, getY() + 6, 32, 32);
     }
 }

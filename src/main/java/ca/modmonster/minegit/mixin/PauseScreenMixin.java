@@ -56,7 +56,7 @@ public class PauseScreenMixin extends Screen {
     }
 
     @Inject(at = @At("TAIL"), method = "extractRenderState", remap = false)
-    private void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a, CallbackInfo info) {
+    private void extractRenderState(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (disconnectButton == null) return;
         if (!minecraft.isLocalServer()) return;
         IntegratedServer server = minecraft.getSingleplayerServer();
@@ -65,9 +65,9 @@ public class PauseScreenMixin extends Screen {
         if (!QuitState.altQuit) return;
 
         // Render tooltip
-        tooltipHolder.refreshTooltipForNextRenderPass(graphics, mouseX, mouseY, disconnectButton.isHovered(), disconnectButton.isFocused(), disconnectButton.getRectangle());
+        tooltipHolder.refreshTooltipForNextRenderPass(graphics, graphics.mouseX(), graphics.mouseY(), disconnectButton.isHovered(), disconnectButton.isFocused(), disconnectButton.getRectangle());
 
-        if (disconnectButton.isHoveredOrFocused()) {
+        if (disconnectButton.isHighlighted()) {
             // draw red border
             graphics.outline(
                     disconnectButton.getX(),

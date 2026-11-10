@@ -57,15 +57,15 @@ public class GitProgressScreen extends Screen implements ProgressMonitor {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
-        this.extractPanorama(guiGraphics, f);
+    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics) {
+        this.extractPanorama(guiGraphics);
         this.extractBlurredBackground(guiGraphics);
         this.extractMenuBackground(guiGraphics);
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
-        super.extractRenderState(guiGraphics, i, j, f);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
 
         // Render progress bar base
         int barLeft = this.width / 2 - PROGRESS_BAR_WIDTH / 2;
@@ -74,13 +74,13 @@ public class GitProgressScreen extends Screen implements ProgressMonitor {
         // Render progress fill
         if (currentTaskTotalWork != 0) {
             // Determinate progress
-            currentTaskProgress += (currentTaskProgressTarget - currentTaskProgress) * f * 0.2f;
+            currentTaskProgress += (currentTaskProgressTarget - currentTaskProgress) * guiGraphics.partialTicks() * 0.2f;
             if (currentTaskProgress > 1) currentTaskProgress = 1;
             int barPixels = (int) (PROGRESS_BAR_WIDTH * currentTaskProgress);
             guiGraphics.fill(barLeft, this.height - 16, barLeft + barPixels, this.height - 18, 0xFF80FF80);
         } else {
             // Indeterminate progress
-            indeterminateTimer += f;
+            indeterminateTimer += guiGraphics.partialTicks();
 
             // ranges from [-barwidth, barwidth]
             int l = (int) (Math.sin(indeterminateTimer / 10f) * PROGRESS_BAR_WIDTH);

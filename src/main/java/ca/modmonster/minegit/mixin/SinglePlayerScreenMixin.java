@@ -124,8 +124,8 @@ public class SinglePlayerScreenMixin extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         if (worldSyncButton == null) return;
         if (altHeld) return;
         if (worldSyncButtonState == WorldSyncButtonState.DIRTY) {
